@@ -1,0 +1,8 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+# Screen recording kept locally (too large for the repo)
+*.MP4
+*.mov
