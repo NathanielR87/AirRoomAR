@@ -20,9 +20,8 @@ struct ContentView: View {
         }
     }
 
-    var sphereCount: Int {
-        // 1 sphere = about 25 ppm, capped so the room stays readable.
-        min(Int(ppm / 25), 60)
+    var particlesPerCubicMeter: Int {
+        Int(RoomScan.particlesPerCubicMeter(ppm: ppm))
     }
 
     var body: some View {
@@ -39,7 +38,7 @@ struct ContentView: View {
                 Text(rating)
                     .font(.title3.bold())
                     .foregroundStyle(ratingColor)
-                Text("\(sphereCount) spheres in AR")
+                Text("\(particlesPerCubicMeter) particles per m³ in AR")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -55,13 +54,13 @@ struct ContentView: View {
             .buttonStyle(.bordered)
             .font(.caption)
 
-            Button("Open AR - Place Air") {
+            Button("Open AR - Fill Room") {
                 showAR = true
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
 
-            Text("Needs a real iPhone or iPad. Walk slowly so ARKit can find the floor.")
+            Text("Needs a real iPhone or iPad. Walk around so ARKit can find the floor and walls.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -70,7 +69,6 @@ struct ContentView: View {
         .padding()
         .fullScreenCover(isPresented: $showAR) {
             ARRoomView(ppm: Int(ppm))
-                .ignoresSafeArea()
                 .overlay(alignment: .topTrailing) {
                     Button("Done") { showAR = false }
                         .buttonStyle(.borderedProminent)
