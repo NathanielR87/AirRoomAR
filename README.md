@@ -6,6 +6,10 @@ Scan a room with ARKit, fix up its walls, floor and ceiling, then
 RealityKit fills the room with floating particles. The more CO2, the
 more crowded the room looks. Built in Swift and SwiftUI.
 
+| 1. Scan and fix the room | Fill at 675 ppm | Same room at 1,550 ppm |
+|:---:|:---:|:---:|
+| <img src="screenshots/step1-scan.jpg" width="250" alt="Scanning: walls, floor and ceiling shown as colored, numbered surfaces"> | <img src="screenshots/fill-675ppm.jpg" width="250" alt="Room filled with sparse green particles at 675 ppm"> | <img src="screenshots/fill-1550ppm.jpg" width="250" alt="Same view packed with red particles at 1,550 ppm"> |
+
 ## How it works
 
 **Step 1: Scan and fix the room**
@@ -52,8 +56,8 @@ Xcode 27, iOS 26.0 or later. Needs a real iPhone or iPad with a
 camera; the Simulator shows the controls but cannot do room AR.
 Tested on an iPhone 16 Pro.
 
-![First version: green spheres anchored above a rug](IMG_1974.PNG)
-*Screenshot of the first version (a sphere cloud on the floor).*
+The first version placed a sphere cloud on the floor
+([screenshot](screenshots/v1-spheres.png)).
 
 My first Swift / RealityKit / ARKit project (Nov-Dec 2026). Bugs hit
 and fixes: [NOTES.md](NOTES.md).
